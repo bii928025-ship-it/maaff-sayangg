@@ -1,0 +1,131 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Pesan Sayang</title>
+
+<!-- Font bubble lucu -->
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:100vh;
+    margin:0;
+    overflow:hidden;
+    background:linear-gradient(135deg, #bcd4ff, #d9e8ff, #b8ccff);
+    font-family:'Quicksand', sans-serif;
+    position:relative;
+}
+
+/* Sparkle effect */
+.sparkle{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    opacity:0.7;
+    animation: spark 3s infinite ease-in-out;
+}
+@keyframes spark{
+    0%{transform:scale(1); opacity:0.3;}
+    50%{transform:scale(1.8); opacity:1;}
+    100%{transform:scale(1); opacity:0.3;}
+}
+
+/* Floating hearts */
+.heart{
+    position:absolute;
+    font-size:24px;
+    color:#ff5d9e;
+    opacity:0.7;
+    animation: floatUp 6s linear infinite;
+}
+@keyframes floatUp{
+    0%{transform:translateY(20px) scale(0.6); opacity:0;}
+    20%{opacity:1;}
+    100%{transform:translateY(-120vh) scale(1.3); opacity:0;}
+}
+
+/* Message box + typing + ghost effect */
+.message{
+    font-size:28px;
+    text-align:center;
+    padding:25px;
+    width:85%;
+    color:#1c43a5;
+    font-family:'Fredoka One', sans-serif;
+    line-height:1.45;
+    filter: drop-shadow(0 0 1.5px #1c43a5);
+    animation: 
+        typing 4.5s steps(60) 1,
+        glow 2s ease-in-out infinite alternate,
+        breathing 3s ease-in-out infinite;
+    border-radius:26px;
+}
+
+@keyframes typing {
+    from { clip-path: inset(0 100% 0 0); }
+    to   { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes glow {
+    0% { filter: drop-shadow(0 0 1px #1c43a5); }
+    100% { filter: drop-shadow(0 0 4px #1c43a5); }
+}
+
+@keyframes breathing {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Musik lembut -->
+<audio autoplay loop>
+  <source src="https://files.catbox.moe/7m3lb5.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Floating hearts
+for(let i=0;i<18;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDelay=Math.random()*5+"s";
+    h.style.fontSize=(22 + Math.random()*14) + "px";
+    document.body.appendChild(h);
+}
+
+// Sparkles
+for(let i=0;i<40;i++){
+    let s=document.createElement("div");
+    s.className="sparkle";
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    s.style.animationDelay=Math.random()*3+"s";
+    document.body.appendChild(s);
+}
+</script>
+
+<div class="message">
+SAYAANGGGGKUUUU AKUUU MINTAAA MAAAFFF BUATTT HALLL YANGG TADIII 💙  
+JANJIII SEKARANGG BAKALL NGIKUTINNNN SEMUAA ATURANN KAMUUU…  
+MAAFINN YAAAA SAYANGGG PLISSSSS 🙏🏻💗  
+AKU NGGA BAKALL NGULANGG LAGII KAYAA TADIII…  
+MAAAFFFF BANGETTTTT SAYANGGG 💙🙏🏻
+</div>
+
+</body>
+</html>
